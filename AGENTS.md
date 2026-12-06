@@ -21,9 +21,11 @@ fields, or `MAINTENANCE_NOTICE.md`.
    shell out to Librarian or Archivist.
 2. Never write into a protected library, inside one, or into a directory that
    contains one. Existing libraries are never replaced.
-3. `common.py`, `authority.py`, `enrich.py`, `chunks.py`, `indexes.py`, `doha.py`, `directive_splits.py`, `wiki.py` and
-   `release_contract.py` are byte-identical Archivist copies. Change them in
-   `dcsa-archivist`, then `python ../workspace_health.py sync`; never edit here.
+3. `common.py`, `authority.py`, `enrich.py`, `chunks.py`, `indexes.py`, `doha.py`, `directive_splits.py`, `wiki.py`,
+   `release_contract.py`, `doha_era.py`, `doha_release.py` and `runcache.py` are byte-identical
+   Archivist copies, LF as committed there. Change them in `dcsa-archivist`, then
+   `python ../workspace_health.py sync`; never edit here. Commit no line-ending-only
+   change: `sync` copies the Archivist checkout's bytes, which can be CRLF.
 4. Sources come only from `acquire` and are reviewed before a recipe is written. No
    guessed URLs; refused and failed acquisitions stay reported gaps.
 5. Publication requires validation, a controlling-authority index, every evaluation
