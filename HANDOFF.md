@@ -3,10 +3,11 @@
 Last updated: 2026-12-06 by Claude
 
 ## Current State
-2026-12-06, branch `claude/revendor-archivist-modules` (PR open, not merged): the
+2026-12-06, branch `claude/revendor-archivist-modules` (PR 4, not merged): the
 vendored Archivist modules are re-copied from Archivist `fix/voi-naming-rule` at
 `58bf330`, the branch every live release since 2026-11-14 was published from
-(Archivist `main` has not moved since 2026-10-10). Updated `authority`, `chunks`,
+(Archivist `main` has not moved since 2026-10-10). Owner decision 2026-12-06: vendor
+from `fix/voi-naming-rule` ("Yes, use that branch"). Updated `authority`, `chunks`,
 `common`, `enrich`, `doha`; added `doha_era`, `doha_release`, `runcache`, which they
 now import. Every vendored copy is pinned `-text` in `.gitattributes` (doha,
 directive_splits and wiki were not, so a fresh Windows clone made them CRLF). Rebuilt
@@ -44,13 +45,13 @@ longer an unsupported route. Sources without provenance still need review.
 ## Next
 1. Use a confirmed destination and bounded source scope for a real rebuild.
 2. Preserve the unmaintained-snapshot notice and all source-review gates.
-3. Keep shared rule modules synchronized through workspace_health.
+3. Keep shared rule modules synchronized through workspace_health, from Archivist
+   `fix/voi-naming-rule` (owner, 2026-12-06), as LF.
 
 ## Open Questions
-Owner: is Archivist `fix/voi-naming-rule` the source to vendor from (it is what
-publishes), or should Archivist `main` catch up first? Clearing the line-ending drift
-needs an Archivist `.gitattributes` (or a check that ignores CRLF), and
-`workspace_health.py` VENDORED should list `doha_era`, `doha_release`, `runcache`.
+Clearing the line-ending drift needs an Archivist `.gitattributes` (or a check that
+ignores CRLF), and `workspace_health.py` VENDORED should list `doha_era`,
+`doha_release`, `runcache`. Both are outside this repository and still the owner's.
 A live rebuild still needs a confirmed destination and bounded acquisition scope.
 
 ## Log
@@ -58,7 +59,8 @@ A live rebuild still needs a confirmed destination and bounded acquisition scope
 Archivist's committed blobs (not its CRLF working tree, and not by `sync`, which
 writes every repo's main checkout). Cause was both content (Policy Watch roles in
 authority, parallel reads in chunks/common/enrich, era ranking in doha from 2026-09-28)
-and line endings. New test pins the era ranking. Draft PR; merge is the owner's.
+and line endings. New test pins the era ranking. Owner chose `fix/voi-naming-rule` as
+the source; PR 4 marked ready. Merge is the owner's.
 2026-11-09 Claude — Added GitHub Actions test workflow (Ubuntu and Windows, Python 3.12), minimal
 ruff config (E9, F) with a lint step, and monthly Dependabot for actions. Removed one unused
 test import. 44 tests pass; not pushed, so the workflow has not run on GitHub.
