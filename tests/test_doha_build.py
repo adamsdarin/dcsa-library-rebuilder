@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixtures import make_recipe_dir, REVIEW
 from library_rebuilder.build import build
 from library_rebuilder.common import read_json, sha256_file, write_json
-from library_rebuilder.doha import CONTENT, MANIFEST
+from library_rebuilder.doha import CONTENT, MANIFEST, PATHS
 from library_rebuilder.recipe import build_recipe
 from library_rebuilder.release_contract import approved_release, readiness
 
@@ -59,7 +59,13 @@ class DohaBuildTests(unittest.TestCase):
         self.assertTrue(health['capabilities']['doha_search'])
         with closing(sqlite3.connect(self.dest / CONTENT)) as db:
             hits = db.execute("SELECT d.document_id FROM corpus c JOIN decisions d ON d.document_id=c.document_id WHERE d.answer_eligible=1 AND d.current_group='POST_SEAD_4' AND d.decision_family='hearing' AND c.content MATCH 'financial'").fetchall()
+            ranked = db.execute('SELECT document_id,retrieval_priority FROM decisions ORDER BY document_id').fetchall()
         self.assertEqual(hits, [('hearing',)])
+        # The Custodian ranks a decision by its SEAD 4 era (doha_release.PRIORITY); a rebuild must too.
+        self.assertEqual(ranked, [('appeal', 100), ('hearing', 100), ('old', 25)])
+        with closing(sqlite3.connect(self.dest / PATHS)) as db:
+            paths = db.execute('SELECT document_id,authority_priority FROM current_paths ORDER BY document_id').fetchall()
+        self.assertEqual(paths, ranked)
         (self.dest / MANIFEST).write_text('{}\n')
         with self.assertRaisesRegex(ValueError, 'metadata hash mismatch'):
             approved_release(self.dest, check_integrity=True)

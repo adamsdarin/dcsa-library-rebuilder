@@ -52,10 +52,14 @@ DOHA case/topic stores (empty when the recipe has no cases). Both consumers' rea
 against a standalone build.
 
 Consistency with the Custodian comes from byte-identical copies of Archivist modules
-(`common`, `authority`, `enrich`, `chunks`, `indexes`, `doha`, `directive_splits`, `wiki`, `release_contract`): the same
-authority roles, answer eligibility, duplicate exclusion, chunk locators and index
-schema. `../workspace_health.py check` reports drift; `sync` refreshes the copies.
-Do not edit them here.
+(`common`, `authority`, `enrich`, `chunks`, `indexes`, `doha`, `directive_splits`, `wiki`, `release_contract`,
+and `doha_era`, `doha_release`, `runcache`, which `doha` and `enrich` import): the same
+authority roles, answer eligibility, duplicate exclusion, chunk locators, DOHA era
+ranking and index schema. `../workspace_health.py check` reports drift; `sync` refreshes the copies.
+Do not edit them here. The copies are LF, as the Archivist commits them, and
+`.gitattributes` keeps Git from converting them; the Archivist checkout itself has no
+such pin, so a file it re-checks-out on Windows is CRLF and `check` reports drift
+that is line endings only.
 
 ## Publication gates
 

@@ -3,6 +3,12 @@
 src/library_rebuilder/authority.py -text
 src/library_rebuilder/chunks.py -text
 src/library_rebuilder/common.py -text
+src/library_rebuilder/directive_splits.py -text
+src/library_rebuilder/doha.py -text
+src/library_rebuilder/doha_era.py -text
+src/library_rebuilder/doha_release.py -text
 src/library_rebuilder/enrich.py -text
 src/library_rebuilder/indexes.py -text
 src/library_rebuilder/release_contract.py -text
+src/library_rebuilder/runcache.py -text
+src/library_rebuilder/wiki.py -text

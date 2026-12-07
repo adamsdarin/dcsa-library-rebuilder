@@ -59,8 +59,21 @@ def classify_authority(record: dict[str, Any], header: dict[str, Any]) -> tuple[
         return "incorporated_framework", "binding_only_when_incorporated"
     if collection in {"voi", "cdse_pulse", "cdse_resources"}:
         return "training_or_context", "not_independently_binding"
+    # Policy Watch collections (2026-11-18; fsotools-website docs/policy-watch/REQUIREMENTS.md
+    # R11). GAO and Inspector General reports recommend, they never require; the NISPPAC
+    # is an advisory committee; a Federal Register copy is the publication of a rule
+    # whose controlling text is the CFR. OPM memos direct federal agencies, not contractors.
+    if collection in {"oversight_reports", "isoo_nisppac", "federal_register"}:
+        return "training_or_context", "not_independently_binding"
+    if collection in {"opm_memos", "omb_memos"}:  # omb_memos: Policy Watch R39, 2026-12-04
+        return "training_or_context", "federal_agency_direction_not_contractor_binding"
+    if collection == "dib_cybersecurity":  # DC3 DCISE threat products and notices (R39)
+        return "training_or_context", "not_independently_binding"
+    if collection in {"isoo", "personnel_vetting_guidance", "ncsc_resources"}:
+        return "official_operational_guidance", "implementation_guidance_scope_check_required"
     if collection in {
         "job_aids", "cui", "nisp_tools", "forms", "information_security", "rmf", "cmmc",
+        "dfars_guidance", "dod_cio",  # DPC's DFARS 252.204-7012 FAQs, DoD CIO memos (R39)
         "trusted_workforce_2_0", "nisp_cybersecurity", "personnel_vetting_forms", "foci", "export_control",
         "industrial_security"
     }:

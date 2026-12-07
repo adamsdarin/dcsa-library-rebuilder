@@ -1,12 +1,27 @@
 # HANDOFF — dcsa-library-rebuilder
 
-Last updated: 2026-11-09 by Claude
+Last updated: 2026-12-06 by Claude
 
 ## Current State
+2026-12-06, branch `claude/revendor-archivist-modules` (PR 4, not merged): the
+vendored Archivist modules are re-copied from Archivist `fix/voi-naming-rule` at
+`58bf330`, the branch every live release since 2026-11-14 was published from
+(Archivist `main` has not moved since 2026-10-10). Owner decision 2026-12-06: vendor
+from `fix/voi-naming-rule` ("Yes, use that branch"). Updated `authority`, `chunks`,
+`common`, `enrich`, `doha`; added `doha_era`, `doha_release`, `runcache`, which they
+now import. Every vendored copy is pinned `-text` in `.gitattributes` (doha,
+directive_splits and wiki were not, so a fresh Windows clone made them CRLF). Rebuilt
+DOHA stores now rank decisions by SEAD 4 era (100/25/10) as the Custodian does,
+where they ranked every decision 0. 44 tests pass; ruff clean.
+
+`workspace_health.py check` still reports these five after merge, for line endings
+only: the Archivist checkout has no `.gitattributes`, so `core.autocrlf` re-checks-out
+changed files as CRLF. Content matches the Archivist's committed blobs exactly.
+
 2026-09-18: census also reads official URLs the Custodian published after a byte-match
 provenance decision (DOCUMENTS_ENRICHED.jsonl, source_url_basis
 reacquired_bytes_identical) and reports provenance_recovered. Nothing else in the
-enriched manifest is trusted as provenance. 44 tests pass.
+enriched manifest is trusted as provenance.
 
 Canonical standalone empty-destination Rebuilder. No runtime dependency on
 Librarian/Archivist. Mandatory unmaintained-snapshot notice remains on every
@@ -30,13 +45,22 @@ longer an unsupported route. Sources without provenance still need review.
 ## Next
 1. Use a confirmed destination and bounded source scope for a real rebuild.
 2. Preserve the unmaintained-snapshot notice and all source-review gates.
-3. Keep shared rule modules synchronized through workspace_health.
+3. Keep shared rule modules synchronized through workspace_health, from Archivist
+   `fix/voi-naming-rule` (owner, 2026-12-06), as LF.
 
 ## Open Questions
-No new implementation decision is needed. A live rebuild still needs a confirmed
-destination and bounded acquisition scope; no live rebuild is claimed here.
+Clearing the line-ending drift needs an Archivist `.gitattributes` (or a check that
+ignores CRLF), and `workspace_health.py` VENDORED should list `doha_era`,
+`doha_release`, `runcache`. Both are outside this repository and still the owner's.
+A live rebuild still needs a confirmed destination and bounded acquisition scope.
 
 ## Log
+2026-12-06 Claude — Cleared the five-module vendored drift by re-copying from the
+Archivist's committed blobs (not its CRLF working tree, and not by `sync`, which
+writes every repo's main checkout). Cause was both content (Policy Watch roles in
+authority, parallel reads in chunks/common/enrich, era ranking in doha from 2026-09-28)
+and line endings. New test pins the era ranking. Owner chose `fix/voi-naming-rule` as
+the source; PR 4 marked ready. Merge is the owner's.
 2026-11-09 Claude — Added GitHub Actions test workflow (Ubuntu and Windows, Python 3.12), minimal
 ruff config (E9, F) with a lint step, and monthly Dependabot for actions. Removed one unused
 test import. 44 tests pass; not pushed, so the workflow has not run on GitHub.
