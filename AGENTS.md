@@ -24,8 +24,8 @@ fields, or `MAINTENANCE_NOTICE.md`.
 3. `common.py`, `authority.py`, `enrich.py`, `chunks.py`, `indexes.py`, `doha.py`, `directive_splits.py`, `wiki.py`,
    `release_contract.py`, `doha_era.py`, `doha_release.py` and `runcache.py` are byte-identical
    Archivist copies, LF as committed there. Change them in `dcsa-archivist`, then
-   `python ../workspace_health.py sync`; never edit here. Commit no line-ending-only
-   change: `sync` copies the Archivist checkout's bytes, which can be CRLF.
+   `python ../workspace_health.py sync`; never edit here. `sync` copies whatever branch
+   the Archivist checkout has out, written as LF; `check` reports a copy that is not LF.
 4. Sources come only from `acquire` and are reviewed before a recipe is written. No
    guessed URLs; refused and failed acquisitions stay reported gaps.
 5. Publication requires validation, a controlling-authority index, every evaluation

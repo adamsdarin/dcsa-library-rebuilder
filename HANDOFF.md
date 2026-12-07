@@ -14,9 +14,11 @@ directive_splits and wiki were not, so a fresh Windows clone made them CRLF). Re
 DOHA stores now rank decisions by SEAD 4 era (100/25/10) as the Custodian does,
 where they ranked every decision 0. 44 tests pass; ruff clean.
 
-`workspace_health.py check` still reports these five on `main`, for line endings
-only: the Archivist checkout has no `.gitattributes`, so `core.autocrlf` re-checks-out
-changed files as CRLF. Content matches the Archivist's committed blobs exactly.
+`workspace_health.py check` passes for all 12 copies since 2026-12-07 (owner: "Fix the
+check"; root backup `6298739`): it compares with CRLF folded to LF, because the
+Archivist checkout has no `.gitattributes` and `core.autocrlf` re-checks-out changed
+files as CRLF; it reports a copy here that is not LF; `sync` writes LF; and VENDORED
+now lists `doha_era`, `doha_release`, `runcache`.
 
 2026-09-18: census also reads official URLs the Custodian published after a byte-match
 provenance decision (DOCUMENTS_ENRICHED.jsonl, source_url_basis
@@ -49,12 +51,11 @@ longer an unsupported route. Sources without provenance still need review.
    `fix/voi-naming-rule` (owner, 2026-12-06), as LF.
 
 ## Open Questions
-Clearing the line-ending drift needs an Archivist `.gitattributes` (or a check that
-ignores CRLF), and `workspace_health.py` VENDORED should list `doha_era`,
-`doha_release`, `runcache`. Both are outside this repository and still the owner's.
 A live rebuild still needs a confirmed destination and bounded acquisition scope.
 
 ## Log
+2026-12-07 Claude — Owner: "Fix the check". The workspace check (root, not this repo)
+now folds CRLF and checks all 12 copies; README and AGENTS rule 3 say so.
 2026-12-07 Claude — Owner: "Yes, merge it". PR 4 merged at the CI-green head
 (`--match-head-commit a22d19c`, merge `32cd0ce`); main checkout fast-forwarded.
 2026-12-06 Claude — Cleared the five-module vendored drift by re-copying from the
