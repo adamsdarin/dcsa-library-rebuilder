@@ -57,9 +57,9 @@ and `doha_era`, `doha_release`, `runcache`, which `doha` and `enrich` import): t
 authority roles, answer eligibility, duplicate exclusion, chunk locators, DOHA era
 ranking and index schema. `../workspace_health.py check` reports drift; `sync` refreshes the copies.
 Do not edit them here. The copies are LF, as the Archivist commits them, and
-`.gitattributes` keeps Git from converting them; the Archivist checkout itself has no
-such pin, so a file it re-checks-out on Windows is CRLF and `check` reports drift
-that is line endings only.
+`.gitattributes` keeps Git from converting them. The Archivist checkout itself has no
+such pin, so a file it re-checks-out on Windows is CRLF: `check` compares with CRLF
+folded to LF, reports a copy here that is not LF, and `sync` writes LF.
 
 ## Publication gates
 
