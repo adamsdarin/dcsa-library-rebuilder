@@ -1,9 +1,9 @@
 # HANDOFF — dcsa-library-rebuilder
 
-Last updated: 2026-12-06 by Claude
+Last updated: 2026-12-07 by Claude
 
 ## Current State
-2026-12-06, branch `claude/revendor-archivist-modules` (PR 4, not merged): the
+2026-12-07, on `main` (PR 4 merged as `32cd0ce`; main checkout pulled): the
 vendored Archivist modules are re-copied from Archivist `fix/voi-naming-rule` at
 `58bf330`, the branch every live release since 2026-11-14 was published from
 (Archivist `main` has not moved since 2026-10-10). Owner decision 2026-12-06: vendor
@@ -14,7 +14,7 @@ directive_splits and wiki were not, so a fresh Windows clone made them CRLF). Re
 DOHA stores now rank decisions by SEAD 4 era (100/25/10) as the Custodian does,
 where they ranked every decision 0. 44 tests pass; ruff clean.
 
-`workspace_health.py check` still reports these five after merge, for line endings
+`workspace_health.py check` still reports these five on `main`, for line endings
 only: the Archivist checkout has no `.gitattributes`, so `core.autocrlf` re-checks-out
 changed files as CRLF. Content matches the Archivist's committed blobs exactly.
 
@@ -55,6 +55,8 @@ ignores CRLF), and `workspace_health.py` VENDORED should list `doha_era`,
 A live rebuild still needs a confirmed destination and bounded acquisition scope.
 
 ## Log
+2026-12-07 Claude — Owner: "Yes, merge it". PR 4 merged at the CI-green head
+(`--match-head-commit a22d19c`, merge `32cd0ce`); main checkout fast-forwarded.
 2026-12-06 Claude — Cleared the five-module vendored drift by re-copying from the
 Archivist's committed blobs (not its CRLF working tree, and not by `sync`, which
 writes every repo's main checkout). Cause was both content (Policy Watch roles in
